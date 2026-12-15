@@ -86,11 +86,11 @@ jobs:
         run: |
           # packages of the latest dependency releases, fails if one has none for this system yet
           mkdir libyang
-          curl -fL https://github.com/CESNET/libyang/releases/latest/download/libyang-${{ matrix.config.id }}.tar.gz | tar xz -C libyang
+          curl -fL https://github.com/Roytak/libyang/releases/latest/download/libyang-${{ matrix.config.id }}.tar.gz | tar xz -C libyang
           mkdir libnetconf2
-          curl -fL https://github.com/CESNET/libnetconf2/releases/latest/download/libnetconf2-${{ matrix.config.id }}.tar.gz | tar xz -C libnetconf2
+          curl -fL https://github.com/Roytak/libnetconf2/releases/latest/download/libnetconf2-${{ matrix.config.id }}.tar.gz | tar xz -C libnetconf2
           mkdir sysrepo
-          curl -fL https://github.com/sysrepo/sysrepo/releases/latest/download/sysrepo-${{ matrix.config.id }}.tar.gz | tar xz -C sysrepo
+          curl -fL https://github.com/Roytak/sysrepo/releases/latest/download/sysrepo-${{ matrix.config.id }}.tar.gz | tar xz -C sysrepo
           ${{ matrix.config.pkg-cmd }} ./libyang/* ./libnetconf2/* ./sysrepo/*
 
       - name: Build-package
